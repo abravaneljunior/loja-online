@@ -1,0 +1,123 @@
+index.html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Loja</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.produto {
+    background: white;
+    width: 200px;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #218838;
+}
+
+#carrinho {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: white;
+    border-left: 2px solid #ddd;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Minha Loja Online</h1>
+</header>
+
+<div class="container">
+
+<div class="produto">
+<h3>Produto 1</h3>
+<p>R$ 50</p>
+<button onclick="adicionar('Produto 1', 50)">Adicionar</button>
+</div>
+
+<div class="produto">
+<h3>Produto 2</h3>
+<p>R$ 80</p>
+<button onclick="adicionar('Produto 2', 80)">Adicionar</button>
+</div>
+
+<div class="produto">
+<h3>Produto 3</h3>
+<p>R$ 120</p>
+<button onclick="adicionar('Produto 3', 120)">Adicionar</button>
+</div>
+
+</div>
+
+<div id="carrinho">
+<h2>Carrinho</h2>
+<ul id="lista"></ul>
+<p class="total">Total: R$ <span id="total">0</span></p>
+<button onclick="finalizar()">Finalizar Pedido</button>
+</div>
+
+<script>
+let total = 0;
+
+function adicionar(nome, preco) {
+    let lista = document.getElementById("lista");
+    let item = document.createElement("li");
+    item.textContent = nome + " - R$ " + preco;
+    lista.appendChild(item);
+    total += preco;
+    document.getElementById("total").textContent = total;
+}
+
+function finalizar() {
+    alert("Pedido realizado! Entre em contato pelo WhatsApp para pagamento.");
+}
+</script>
+
+</body>
+</html>
